@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Glass Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Using Inter font for premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header Controls -->
+        <header class="glass-panel header-controls">
+            <div class="toggle-container">
+                <span class="label">Scientific</span>
+                <label class="switch">
+                    <input type="checkbox" id="scientific-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            
+            <div class="toggle-container">
+                <span class="label">Dark/Light</span>
+                <label class="switch">
+                    <input type="checkbox" id="theme-toggle" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </header>
+
+        <!-- Main Calculator Interface -->
+        <main class="calculator-body glass-panel">
+            <!-- Screen -->
+            <div class="calc-screen">
+                <div class="history-display" id="history-val"></div>
+                <div class="current-display" id="current-val">0</div>
+            </div>
+
+            <!-- Split Layout: Operators Left, Numbers Right -->
+            <div class="keypad-container">
+                <!-- Left Side: Operators -->
+                <div class="operators-pane">
+                    <!-- Basic Operators -->
+                    <button class="btn op-btn" data-op="clear">AC</button>
+                    <button class="btn op-btn" data-op="del">DEL</button>
+                    <button class="btn op-btn" data-op="%">%</button>
+                    <button class="btn op-btn" data-op="/">÷</button>
+                    
+                    <button class="btn op-btn" data-op="*">×</button>
+                    <button class="btn op-btn" data-op="-">−</button>
+                    <button class="btn op-btn" data-op="+">+</button>
+                    <button class="btn op-btn" data-op="parenthesis-open">(</button>
+                    <button class="btn op-btn" data-op="parenthesis-close">)</button>
+                    
+                    <!-- Scientific Operators (Hidden by default or shown based on toggle) -->
+                    <div class="scientific-ops hidden" id="sci-ops">
+                        <button class="btn sci-btn" data-op="sin">sin</button>
+                        <button class="btn sci-btn" data-op="cos">cos</button>
+                        <button class="btn sci-btn" data-op="tan">tan</button>
+                        <button class="btn sci-btn" data-op="log">log</button>
+                        <button class="btn sci-btn" data-op="ln">ln</button>
+                        <button class="btn sci-btn" data-op="sqrt">√</button>
+                        <button class="btn sci-btn" data-op="pow">^</button>
+                        <button class="btn sci-btn" data-op="pi">π</button>
+                    </div>
+                </div>
+
+                <!-- Vertical Divider Line -->
+                <div class="vertical-divider"></div>
+
+                <!-- Right Side: Numbers -->
+                <div class="numbers-pane">
+                    <button class="btn num-btn" data-num="7">7</button>
+                    <button class="btn num-btn" data-num="8">8</button>
+                    <button class="btn num-btn" data-num="9">9</button>
+                    
+                    <button class="btn num-btn" data-num="4">4</button>
+                    <button class="btn num-btn" data-num="5">5</button>
+                    <button class="btn num-btn" data-num="6">6</button>
+                    
+                    <button class="btn num-btn" data-num="1">1</button>
+                    <button class="btn num-btn" data-num="2">2</button>
+                    <button class="btn num-btn" data-num="3">3</button>
+                    
+                    <button class="btn num-btn" data-num="0">0</button>
+                    <button class="btn num-btn" data-num=".">.</button>
+                    <button class="btn action-btn" id="equals-btn">=</button>
+                </div>
+            </div>
+            
+            <!-- Persistent History Panel -->
+            <div class="history-panel glass-panel">
+                <h3>History</h3>
+                <ul id="history-list">
+                    <!-- History items populated by JS -->
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+:root {
+    /* DARK THEME (Default) */
+    /* 60% Dominant */
+    --bg-main: #121212; 
+    
+    /* 30% Secondary */
+    --glass-bg: rgba(30, 30, 30, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    /* 10% Accent */
+    --accent: #d4af37; /* Muted Gold */
+    --accent-hover: #b5952f;
+    
+    /* Text */
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+    
+    /* Divider */
+    --divider-color: rgba(255, 255, 255, 0.1);
+    
+    /* Button Styles */
+    --btn-bg: rgba(255, 255, 255, 0.05);
+    --btn-hover: rgba(255, 255, 255, 0.1);
+}
+
+body.light-mode {
+    /* LIGHT THEME */
+    /* 60% Dominant */
+    --bg-main: #f0f2f5;
+    
+    /* 30% Secondary */
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    
+    /* 10% Accent */
+    --accent: #4a6fa5; /* Muted Slate Blue */
+    --accent-hover: #3d5a80;
+    
+    /* Text */
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    
+    /* Divider */
+    --divider-color: rgba(0, 0, 0, 0.1);
+    
+    /* Button Styles */
+    --btn-bg: rgba(255, 255, 255, 0.5);
+    --btn-hover: rgba(255, 255, 255, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease;
+}
+
+/* Background Blobs for depth */
+.background-blobs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.4;
+    transition: background 0.5s ease;
+}
+
+.blob-1 {
+    top: -10%;
+    left: -10%;
+    width: 50vw;
+    height: 50vw;
+    background: var(--accent);
+    opacity: 0.15;
+}
+
+.blob-2 {
+    bottom: -10%;
+    right: -10%;
+    width: 40vw;
+    height: 40vw;
+    background: #555; /* Neutral grey component */
+    opacity: 0.1;
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 20px;
+}
+
+/* Layout */
+.app-container {
+    width: 90%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Header */
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    align-items: center;
+}
+
+.toggle-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Toggle Switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+.switch input { 
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--glass-border);
+    transition: .4s;
+    border-radius: 34px;
+    border: 1px solid var(--text-secondary);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 3px;
+    background-color: var(--text-secondary);
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--glass-border);
+    border-color: var(--accent);
+}
+
+input:checked + .slider:before {
+    transform: translateX(24px);
+    background-color: var(--accent);
+}
+
+/* Calculator Body */
+.calculator-body {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Screen */
+.calc-screen {
+    text-align: right;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--divider-color);
+}
+
+.history-display {
+    min-height: 24px;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.current-display {
+    font-size: 3rem;
+    color: var(--text-primary);
+    font-weight: 300;
+    word-wrap: break-word;
+}
+
+/* Keypad Layout */
+.keypad-container {
+    display: flex;
+    flex-direction: row;
+    gap: 0; /* Gap handled by padding inside panes */
+    min-height: 400px;
+}
+
+/* Left Pane: Operators */
+.operators-pane {
+    flex: 1; /* Variable width based on content */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for basic ops */
+    gap: 15px;
+    padding-right: 25px;
+    align-content: start;
+}
+
+.scientific-ops {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--divider-color);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Divider */
+.vertical-divider {
+    width: 1px;
+    background-color: var(--divider-color);
+    margin: 0 10px;
+}
+
+/* Right Pane: Numbers */
+.numbers-pane {
+    flex: 1.2; /* Slightly wider for the numpad */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding-left: 25px;
+    align-content: start;
+}
+
+/* Buttons */
+.btn {
+    appearance: none;
+    background: var(--btn-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.op-btn {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.num-btn {
+    font-weight: 400;
+}
+
+.sci-btn {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+#equals-btn {
+    background: var(--accent);
+    color: #1a1a1a;
+    font-weight: 600;
+    grid-column: span 2; /* Make equals button wider */
+}
+
+#equals-btn:hover {
+    background: var(--accent-hover);
+}
+
+/* History Panel */
+.history-panel {
+    padding: 20px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.history-panel h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+}
+
+#history-list {
+    list-style: none;
+}
+
+#history-list li {
+    font-size: 0.9rem;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--divider-color);
+    color: var(--text-secondary);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--glass-border);
+    border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .keypad-container {
+        flex-direction: column-reverse; /* Numbers on top of operators on mobile? Or just stack them */
+    }
+    
+    .vertical-divider {
+        width: 100%;
+        height: 1px;
+        margin: 20px 0;
+    }
+    
+    .operators-pane, .numbers-pane {
+        padding: 0;
+    }
+
+    .keypad-container {
+        flex-direction: column; 
+    }
+    
+    /* When stacked, put numbers first (standard usage), then ops below?
+       User asked for ops left, nums right. 
+       On mobile, usually Numpad is primary. 
+       Let's keep them stacked but maybe Ops on top actually, since user prioritized that visual separation.
+    */
+    .operators-pane {
+         grid-template-columns: repeat(4, 1fr);
+    }
+    .scientific-ops {
+         grid-template-columns: repeat(4, 1fr);
+    }
+}
